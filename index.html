@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f0ff">
+<title>A Little Birthday Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#332b43;--muted:#786f87;--purple:#8c70b5;--dark:#6f5298;--line:#e9def2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#f8f1ff,#fffaf3 55%,#fceef3);color:var(--ink);font-family:'DM Sans',sans-serif}
+.shell{width:min(100% - 32px,760px);margin:auto;padding:38px 0 55px}.top{text-align:center;color:var(--dark);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.panel{background:#ffffffdf;border:1px solid #e2d3f0;border-radius:25px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #4b34651a}
+.page{display:none}.page.active{display:block}
+.welcome{text-align:center;padding:clamp(25px,7vw,65px) 8px}.emoji{font-size:clamp(60px,12vw,90px);line-height:1.2;margin:0 auto 18px;display:block;filter:drop-shadow(0 8px 10px #8c70b522)}
+.meme{display:inline-block;background:#f4eafa;border:1px solid #e6d8f1;border-radius:18px;padding:13px 20px;margin:12px auto 24px;color:#725a91;font-size:13px;font-weight:700;line-height:1.5;transform:rotate(-1deg)}
+h1{font:600 clamp(39px,8vw,64px)/1.08 'Playfair Display',serif;letter-spacing:-.03em;margin:0 auto 16px}.intro{max-width:525px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.8}
+.pill{display:inline-block;margin-top:22px;padding:9px 15px;border:1px solid #eadcf4;border-radius:99px;background:#ffffff99;font-size:12px;color:#76658e}
+.primary,.secondary{border:0;border-radius:99px;padding:14px 24px;font:700 13px 'DM Sans';cursor:pointer;transition:.18s}.primary{background:var(--purple);color:white;box-shadow:0 8px 18px #6f529833}.primary:hover{background:var(--dark);transform:translateY(-1px)}.secondary{background:#f4eef9;color:var(--dark);border:1px solid var(--line)}
+.welcome .primary{margin-top:28px;min-width:190px}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a83b6;font-weight:700;margin:0 0 10px}h2{font:600 29px 'Playfair Display',serif;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 21px}
+.types{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}.type{border:1px solid var(--line);background:#fffdfd;border-radius:14px;padding:12px;text-align:left;cursor:pointer;color:var(--ink);font:600 13px 'DM Sans';min-height:62px;transition:.18s}.type span{display:block;font-size:19px;margin-bottom:5px}.type.active{background:#f2eafb;border-color:#a88bc9;box-shadow:0 0 0 2px #a88bc920}.type:hover{transform:translateY(-2px)}
+label{display:block;font-size:12px;font-weight:700;color:#5d526d;margin:16px 0 8px}input[type=text],textarea,select{width:100%;border:1px solid #e7deec;border-radius:12px;padding:13px 14px;background:#fffdfd;color:var(--ink);font:14px 'DM Sans';outline:none}input:focus,textarea:focus,select:focus{border-color:#a88bc9;box-shadow:0 0 0 3px #a88bc922}textarea{resize:vertical;min-height:155px;line-height:1.7}
+.hint{display:flex;justify-content:space-between;color:#93899f;font-size:11px;margin-top:7px}.actions{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}.status{font-size:12px;color:var(--muted);line-height:1.5}.tiny{font-size:10px;color:#a59bad;margin-top:10px}.success{display:none;text-align:center;padding:25px 10px}.success .big{font-size:48px}.success p{color:var(--muted);font-size:14px;line-height:1.7}footer{text-align:center;color:#9a91a4;font-size:11px;padding:22px 10px 0;line-height:1.7}
+@media(max-width:480px){.shell{padding-top:28px}.type{padding:10px;font-size:12px}.welcome{padding-top:32px;padding-bottom:32px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="top">✦ A tiny corner of the internet ✦</div>
+  <section class="panel page active" id="welcomePage">
+    <div class="welcome">
+      <span class="emoji">🥹🎂💌</span>
+      <div class="meme">POV: it's my janamdin and suddenly<br>everyone has something to say 👀</div>
+      <h1>Hey you, welcome!</h1>
+      <p class="intro">You've officially entered my little janamdin corner. Leave me a message. It can be a thought, a memory, something you have been meaning to say, or anything you would like me to read.</p>
+      <div class="pill">No pressure. Just good stories and questionable jokes.</div><br>
+      <button class="primary" id="startBtn">Let's leave a message ✨</button>
+    </div>
+  </section>
+
+  <section class="panel page" id="messagePage">
+    <div id="formContent">
+      <p class="kicker">Page 02 · Your turn</p>
+      <h2>Leave me a little something</h2>
+      <p class="sub">Write whatever is on your mind. A few words or a whole story, it is completely up to you.</p>
+      <label for="nickname">Your name <span style="font-weight:400;color:#9a91a4">(optional, you can leave it blank)</span></label>
+      <input id="nickname" type="text" maxlength="40" placeholder="Enter your name or nickname">
+      <label for="relationship">How do you know me? <span style="font-weight:400;color:#9a91a4">(optional)</span></label>
+      <select id="relationship"><option value="">Choose your category</option><option>Best friend</option><option>Close friend</option><option>College friend</option><option>Classmate</option><option>Family</option><option>Work / professional circle</option><option>Secret admirer 👀</option><option>Someone from the past</option><option>Other</option></select>
+      <label for="message">Your message</label>
+      <textarea id="message" maxlength="2500" placeholder="Take your time. Chaotic messages are welcome."></textarea>
+      <div class="hint"><span>A few words or a whole essay. Your call.</span><span id="count">0 / 2500</span></div>
+      <div class="actions"><button class="primary" id="submitBtn">Send my little note 💜</button><button class="secondary" id="backBtn">← Back</button><span class="status" id="status">You can leave your name blank to send it anonymously.</span></div>
+      <p class="tiny">Please keep your message thoughtful and respectful.</p>
+    </div>
+    <div class="success" id="success"><div class="big">💜</div><h2>Your note has been sent!</h2><p>Thank you for adding a little something to my birthday. I'll be reading this with a smile.</p><button class="secondary" id="again">Leave another note</button></div>
+  </section>
+  <footer>Made with a little lavender and a lot of curiosity.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL",SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const $=id=>document.getElementById(id);
+$("startBtn").addEventListener("click",()=>{$("welcomePage").classList.remove("active");$("messagePage").classList.add("active");window.scrollTo({top:0,behavior:"smooth"})});
+$("backBtn").addEventListener("click",()=>{$("messagePage").classList.remove("active");$("welcomePage").classList.add("active");window.scrollTo({top:0,behavior:"smooth"})});
+document.querySelectorAll(".type").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".type").forEach(x=>x.classList.remove("active"));b.classList.add("active");selectedType=b.dataset.type;$("prompt").textContent=prompts[selectedType]}));
+$("message").addEventListener("input",()=>$("count").textContent=`${$("message").value.length} / 2500`);
+$("submitBtn").addEventListener("click",async()=>{const message=$("message").value.trim();if(!message){$("status").textContent="Write a little something first. An empty note is a bold artistic choice.";$("message").focus();return}
+if(SUPABASE_URL==="YOUR_SUPABASE_PROJECT_URL"||SUPABASE_ANON_KEY==="YOUR_SUPABASE_ANON_KEY"){$("status").textContent="Setup needed: add your Supabase URL and anon key in index.html before submissions can be saved.";return}
+const btn=$("submitBtn");btn.disabled=true;btn.textContent="Sending...";
+try{const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const name=$("nickname").value.trim();const {error}=await db.from("birthday_messages").insert({message_type:"Message",relationship:$("relationship").value||null,nickname:name||null,is_anonymous:!name,message});if(error)throw error;$("formContent").style.display="none";$("success").style.display="block"}
+catch(e){$("status").textContent="Couldn't send that just now. Check your Supabase setup and try again.";console.error(e)}
+finally{btn.disabled=false;btn.textContent="Send my little note 💜"}});
+$("again").addEventListener("click",()=>{$("message").value="";$("nickname").value="";$("relationship").value="";$("count").textContent="0 / 2500";$("formContent").style.display="block";$("success").style.display="none";$("status").textContent="You can leave your name blank to send it anonymously."});
+</script></body></html>
