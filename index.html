@@ -66,7 +66,7 @@ $("backBtn").addEventListener("click",()=>{$("messagePage").classList.remove("ac
 document.querySelectorAll(".type").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".type").forEach(x=>x.classList.remove("active"));b.classList.add("active");selectedType=b.dataset.type;$("prompt").textContent=prompts[selectedType]}));
 $("message").addEventListener("input",()=>$("count").textContent=`${$("message").value.length} / 2500`);
 $("submitBtn").addEventListener("click",async()=>{const message=$("message").value.trim();if(!message){$("status").textContent="Write a little something first. An empty note is a bold artistic choice.";$("message").focus();return}
-if(SUPABASE_URL==="YOUR_SUPABASE_PROJECT_URL"||SUPABASE_ANON_KEY==="YOUR_SUPABASE_ANON_KEY"){$("status").textContent="Setup needed: add your Supabase URL and anon key in index.html before submissions can be saved.";return}
+if(SUPABASE_URL==="cindxirjzevghpsofqox"||SUPABASE_ANON_KEY==="eu-west-1"){$("status").textContent="Setup needed: add your Supabase URL and anon key in index.html before submissions can be saved.";return}
 const btn=$("submitBtn");btn.disabled=true;btn.textContent="Sending...";
 try{const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const name=$("nickname").value.trim();const {error}=await db.from("birthday_messages").insert({message_type:"Message",relationship:$("relationship").value||null,nickname:name||null,is_anonymous:!name,message});if(error)throw error;$("formContent").style.display="none";$("success").style.display="block"}
 catch(e){$("status").textContent="Couldn't send that just now. Check your Supabase setup and try again.";console.error(e)}
